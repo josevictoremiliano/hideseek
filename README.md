@@ -1,5 +1,57 @@
-
 # Hide and Seek - Minecraft Mod
+A multiplayer Hide and Seek mod for Minecraft 1.21.1 using NeoForge 21.1.213.
+
+---
+# English
+
+## 🎮 Features
+- **Command System**: Full control over the game via commands.
+- **Game States**: Lobby, Starting, Hiding, Seeking, and Ending states.
+- **Team System**: Hiders, Seekers, and Spectators.
+- **User Interface**: BossBar and Scoreboard for real-time information.
+- **Effects System**: Special effects for Seekers during the hiding phase.
+- **Persistent Configuration**: Save all your settings.
+- **Chat System**: Custom messages for all game events.
+- **Statistics and Rankings**: Track player stats and view leaderboards.
+- **Spectator System**: Captured players can watch the rest of the match.
+
+## 🚀 How to Use
+### Initial Setup (OP only)
+1. **Set the lobby**: `/hns set lobby`
+2. **Set the Seekers' spawn**: `/hns set seekerspawn`
+3. **Set map boundaries**: `/hns set mapboundary <pos1> <pos2>`
+4. **Check configuration**: `/hns checkconfig`
+
+### Playing
+1. **Join the game**: `/hns join`
+2. **Start the game (OP)**: `/hns start` (requires at least 2 players)
+3. **Hiders**: Hide during the HIDING phase.
+4. **Seekers**: Find and attack Hiders to capture them.
+
+## 📝 Commands
+- `/hns join`: Join the game queue.
+- `/hns leave`: Leave the game.
+- `/hns start`: Start the game (OP).
+- `/hns stop`: Stop the game (OP).
+- `/hns set lobby`: Set the lobby spawn (OP).
+- `/hns set seekerspawn`: Set the Seekers' spawn (OP).
+- `/hns set mapboundary <pos1> <pos2>`: Set the map boundaries (OP).
+- `/hns checkconfig`: Check the configuration (OP).
+- `/hns scoreboard show/hide`: Show or hide the scoreboard (OP).
+- `/hns stats [player]`: View your or another player's stats.
+- `/hns leaderboard [category]`: View the leaderboard.
+- `/hns globalstats`: View global server statistics.
+
+## 📋 Requirements
+- **Minecraft**: 1.21.1
+- **NeoForge**: 21.1.209 or higher
+- **Java**: 21 or higher
+
+## 📄 License
+All Rights Reserved.
+
+---
+# Português
 
 Um mod multiplayer de Esconde-Esconde para Minecraft 1.21.1 usando NeoForge 21.1.213.
 
@@ -83,68 +135,10 @@ Todas as configurações são salvas no arquivo `hideseek-common.toml`:
   - `/hns leaderboard streak` - Maior sequência de vitórias
 - **Estatísticas do servidor**: `/hns globalstats`
 
-## 🛠️ Desenvolvimento
-
-### Estrutura do Código
-- `game/` - Lógica principal (GameManager, PlayerManager, GameState)
-- `commands/` - Sistema de comandos (`/hns`)
-- `ui/` - BossBar e Scoreboard
-- `effects/` - Efeitos nos jogadores e teleportes
-- `events/` - Event handlers (captura, limites do mapa)
-- `util/` - Utilitários (conversão de coordenadas)
-- `stats/` - Sistema de estatísticas (PlayerStats, StatsManager)
-- `chat/` - Gerenciamento de mensagens de chat
-
-### Compilação
-```bash
-# Windows (PowerShell)
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
-$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
-.\gradlew compileJava
-
-# Executar cliente de teste
-.\gradlew runClient
-
-# Executar servidor de teste
-.\gradlew runServer
-```
-
-### ✅ Sistema de Chat
-- **Mensagens de entrada/saída**: Notificações quando jogadores entram ou saem do jogo
-- **Avisos de estado**: Contagem regressiva, formação de times, início das fases
-- **Eventos de captura**: Anúncios quando Hiders são capturados
-- **Avisos de tempo**: Alertas em 60s, 30s, 10s e 5s antes do fim de cada fase
-- **Mensagens de vitória**: Parabeniza vencedores com mensagens personalizadas
-- **Cores e formatação**: Usa ChatFormatting para destacar informações importantes
-
-### ✅ Sistema de Estatísticas e Rankings
-- **Coleta automática**: Registra todas as partidas, vitórias, derrotas, capturas e tempos
-- **Estatísticas individuais**: `/hns stats` mostra detalhes completos de cada jogador
-- **Rankings múltiplos**: Leaderboards por vitórias, taxa de vitória, capturas, sobrevivência, etc.
-- **Persistência**: Dados salvos em `hideseek_stats.json` que persiste entre reinicializações
-- **Métricas avançadas**: Streaks de vitórias, tempo total jogado, recordes pessoais
-- **Estatísticas globais**: Visão geral do servidor com `/hns globalstats`
-
-### ✅ Sistema de Espectador
-- **Modo Spectator**: Hiders capturados entram automaticamente em modo espectador
-- **Capacidades**: Podem voar, atravessar blocos e observar o jogo sem interferir
-- **Invisibilidade**: Efeito aplicado para garantir que não sejam vistos pelos jogadores ativos
-- **Restauração**: Gamemode original restaurado automaticamente ao final do jogo
-
-### Próximos Passos
-- [ ] Sistema de spawn aleatório para Hiders
-- [ ] Integração com outros mods (JEI, etc.)
-
 ## 📋 Requisitos
 - Minecraft 1.21.1
 - NeoForge 21.1.209
 - Java 21+
 
 ## 📄 Licença
-All Rights Reserved
-
----
-
-Para mais informações sobre NeoForge:
-- [Documentação](https://docs.neoforged.net/)
-- [Discord](https://discord.neoforged.net/)
+All Rights Reserved.
